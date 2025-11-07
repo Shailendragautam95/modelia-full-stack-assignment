@@ -1,0 +1,31 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           Int           @id @default(autoincrement())
+  email        String        @unique
+  password     String
+  generations  Generation[]
+  createdAt    DateTime      @default(now())
+}
+
+model Generation {
+  id          Int       @id @default(autoincrement())
+  prompt      String
+  style       String
+  imageUrl    String
+  status      String     @default("completed")
+  createdAt   DateTime   @default(now())
+  userId      Int
+  user        User       @relation(fields: [userId], references: [id])
+}
+
